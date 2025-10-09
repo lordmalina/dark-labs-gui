@@ -86,6 +86,7 @@ class PrikazJdi implements IPrikaz {
             } else if (sousedniProstor.getNazev().equals("východ")) {
                 if (plan.isBylaLatkaZnicena()) {
                     plan.setAktualniProstor(sousedniProstor);
+                    hra.setKonecHry(true);
                     return "Vyhrál jsi. Úspěšně jsi unikl ven.";
                 } else {
                     hra.setKonecHry(true);

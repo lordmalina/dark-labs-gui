@@ -24,28 +24,20 @@
    <children>
       <MenuBar>
         <menus>
-          <Menu mnemonicParsing="false" text="File">
+          <Menu mnemonicParsing="false" text="Hra">
             <items>
-              <MenuItem mnemonicParsing="false" text="Close" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Edit">
-            <items>
-              <MenuItem mnemonicParsing="false" text="Delete" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Help">
-            <items>
-              <MenuItem mnemonicParsing="false" text="About" />
+                <MenuItem onAction="#ukoncitHru" mnemonicParsing="false" text="Ukončit" />
+                <MenuItem onAction="#restartovatHru" mnemonicParsing="false" text="Restartovat" />
+                <MenuItem mnemonicParsing="false" text="Nápověda" />
             </items>
           </Menu>
         </menus>
       </MenuBar>
-      <TextArea fx:id="vystup" GridPane.rowIndex="1" />
+      <TextArea fx:id="vystup" editable="false" GridPane.rowIndex="1" />
       <HBox spacing="5.0" GridPane.rowIndex="2">
          <children>
             <TextField fx:id="vstup" onAction="#odesliVstup" HBox.hgrow="SOMETIMES" />
-            <Button onAction="#odesliVstup" mnemonicParsing="false" text="Odeslat" />
+            <Button fx:id="tlacitko" onAction="#odesliVstup" mnemonicParsing="false" text="Odeslat" />
          </children>
          <padding>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />

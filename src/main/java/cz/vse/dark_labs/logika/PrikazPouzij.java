@@ -1,4 +1,10 @@
 package cz.vse.dark_labs.logika;
+import cz.vse.dark_labs.HomeController;
+import cz.vse.dark_labs.Start;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+
 import java.util.Scanner;
 
 /**
@@ -46,9 +52,14 @@ public class PrikazPouzij implements IPrikaz{
                             "Poté spusť ventilační systém a uteč kanceláří vedoucího pryč!";
                 } else if (vec.getNazev().equals("reaktor")) {
                     if (batoh.jeVecVBatohu("látka")) {
-                        Scanner scanner = new Scanner(System.in);
-                        System.out.print("Zadejte PIN: ");
-                        int pin = Integer.parseInt(scanner.nextLine());
+                        int pin = 0;
+                        if (Start.jeHraTextova()) {
+                            Scanner scanner = new Scanner(System.in);
+                            System.out.print("Zadejte PIN: ");
+                            pin = Integer.parseInt(scanner.nextLine());
+                        } else {
+                            pin = HomeController.overPIN();
+                        }
                         if (pin == plan.getPin()) {
                             plan.setBylaLatkaZnicena(true);
                             batoh.vyberVecVBatohu("látka");

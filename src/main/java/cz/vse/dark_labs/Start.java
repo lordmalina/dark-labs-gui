@@ -25,6 +25,7 @@ import java.util.Objects;
  */
 public class Start extends Application
 {
+    private static String[] programArgs;
     /***************************************************************************
      * Metoda, prostřednictvím níž se spouští celá aplikace.
      *
@@ -32,6 +33,7 @@ public class Start extends Application
      */
     public static void main(String[] args)
     {
+        programArgs = args;
         if (args.length > 0 && args[0].equals("text")) {
             IHra hra = new Hra();
             TextoveRozhrani ui = new TextoveRozhrani(hra);
@@ -40,6 +42,10 @@ public class Start extends Application
         } else {
             launch();
         }
+    }
+
+    public static boolean jeHraTextova() {
+        return programArgs.length > 0 && programArgs[0].equals("text");
     }
 
     @Override
