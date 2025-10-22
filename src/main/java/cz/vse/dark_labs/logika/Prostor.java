@@ -192,4 +192,8 @@ public class Prostor {
             return hledaneProstory.get(0);
         }
     }
+
+    public Collection<Prostor> getVychody() {
+        return vychody;
+    }
 }

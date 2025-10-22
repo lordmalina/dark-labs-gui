@@ -1,12 +1,14 @@
 package cz.vse.dark_labs.logika;
 
+import cz.vse.dark_labs.PredmetPozorovani;
+
 /**
  *  Rozhraní které musí implementovat hra, je na ně navázáno uživatelské rozhraní
  *
  *@author     Michael Kolling, Lubos Pavlicek, Jarmila Pavlickova
  *@version    pro školní rok 2016/2017
  */
-public interface IHra
+public interface IHra extends PredmetPozorovani
 {
     //== VEŘEJNÉ KONSTANTY =====================================================
     //== DEKLAROVANÉ METODY ====================================================

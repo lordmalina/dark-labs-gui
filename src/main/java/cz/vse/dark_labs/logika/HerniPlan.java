@@ -1,7 +1,12 @@
 package cz.vse.dark_labs.logika;
 
 
-import java.util.Random;
+import cz.vse.dark_labs.Pozorovatel;
+import cz.vse.dark_labs.PredmetPozorovani;
+import cz.vse.dark_labs.ZmenaHry;
+
+import java.math.BigDecimal;
+import java.util.*;
 
 /**
  *  Class HerniPlan - třída představující mapu a stav adventury.
@@ -14,20 +19,24 @@ import java.util.Random;
  *@author     Michael Kolling, Lubos Pavlicek, Jarmila Pavlickova, Jakub Malický
  *@version    pro školní rok 2024/2025
  */
-public class HerniPlan {
+public class HerniPlan implements PredmetPozorovani {
     private Prostor aktualniProstor;
 
     Random random = new Random();
     private final int pin = 1000 + random.nextInt(9000);
     private boolean bylaLatkaZnicena = false;
     private boolean byloSpustenoOdvetravani = false;
-    
-     /**
+    private Map<ZmenaHry, Set<Pozorovatel>> seznamPozorovatelu = new HashMap<>();
+
+    /**
      *  Konstruktor který vytváří jednotlivé prostory a propojuje je pomocí východů.
      *  Jako výchozí aktuální prostor nastaví halu.
      */
     public HerniPlan() {
         zalozProstoryHry();
+        for (ZmenaHry zmenaHry : ZmenaHry.values()) {
+            seznamPozorovatelu.put(zmenaHry, new HashSet<>());
+        }
     }
 
     /**
@@ -109,6 +118,7 @@ public class HerniPlan {
      */
     public void setAktualniProstor(Prostor prostor) {
        aktualniProstor = prostor;
+       upozorniPozorovatele(ZmenaHry.ZMENA_MISTNOSTI);
     }
 
     /**
@@ -149,5 +159,16 @@ public class HerniPlan {
      */
     public void setByloSpustenoOdvetravani(boolean byloSpustenoOdvetravani) {
         this.byloSpustenoOdvetravani = byloSpustenoOdvetravani;
+    }
+
+    @Override
+    public void registruj(ZmenaHry zmenaHry, Pozorovatel pozorovatel) {
+        seznamPozorovatelu.get(zmenaHry).add(pozorovatel);
+    }
+
+    public void upozorniPozorovatele(ZmenaHry zmenaHry) {
+        for (Pozorovatel pozorovatel : seznamPozorovatelu.get(zmenaHry)) {
+            pozorovatel.aktualizuj();
+        }
     }
 }

@@ -46,7 +46,7 @@ public class PrikazPouzij implements IPrikaz{
             Vec vec = aktualniProstor.oznacVec(predmet);
             if (vec.isPouzitelna()) {
                 if (vec.getNazev().equals("PIN")) {
-                    return "PIN k použití neutralizačního reaktoru je. " + plan.getPin() + ".";
+                    return "PIN k použití neutralizačního reaktoru je: " + plan.getPin() + ".";
                 } else if (vec.getNazev().equals("informace")) {
                     return "Odnes látku X-87 k neutralizačnímu rektoru a použij ho ke zničení látky.\n" +
                             "Poté spusť ventilační systém a uteč kanceláří vedoucího pryč!";

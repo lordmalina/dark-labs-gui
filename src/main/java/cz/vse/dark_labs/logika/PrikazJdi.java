@@ -6,8 +6,8 @@ package cz.vse.dark_labs.logika;
  *@author     Jarmila Pavlickova, Luboš Pavlíček, Jakub Malický
  *@version    pro školní rok 2024/2025
  */
-class PrikazJdi implements IPrikaz {
-    private static final String NAZEV = "jdi";
+public class PrikazJdi implements IPrikaz {
+    public static final String NAZEV = "jdi";
     private HerniPlan plan;
     private Batoh batoh;
     private Hra hra;

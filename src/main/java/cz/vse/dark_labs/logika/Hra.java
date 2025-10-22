@@ -1,5 +1,13 @@
 package cz.vse.dark_labs.logika;
 
+import cz.vse.dark_labs.Pozorovatel;
+import cz.vse.dark_labs.ZmenaHry;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
 /**
  *  Třída Hra - třída představující logiku adventury.
  *  Toto je hlavní třída  logiky aplikace.
@@ -17,6 +25,7 @@ public class Hra implements IHra {
     private HerniPlan herniPlan;
     private Batoh batoh;
     private boolean konecHry = false;
+    private Map<ZmenaHry, Set<Pozorovatel>> seznamPozorovatelu = new HashMap<>();
 
     /**
      *  Vytváří hru a inicializuje místnosti, batoh a seznam platných příkazů.
@@ -33,6 +42,9 @@ public class Hra implements IHra {
         platnePrikazy.vlozPrikaz(new PrikazPoloz(herniPlan, batoh));
         platnePrikazy.vlozPrikaz(new PrikazPouzij(herniPlan, batoh));
         platnePrikazy.vlozPrikaz(new PrikazVypis(herniPlan));
+        for (ZmenaHry zmenaHry : ZmenaHry.values()) {
+            seznamPozorovatelu.put(zmenaHry, new HashSet<>());
+        }
     }
 
     /**
@@ -97,6 +109,7 @@ public class Hra implements IHra {
      */
     void setKonecHry(boolean konecHry) {
         this.konecHry = konecHry;
+        upozorniPozorovatele(ZmenaHry.KONEC_HRY);
     }
     
      /**
@@ -124,6 +137,17 @@ public class Hra implements IHra {
      */
     public SeznamPrikazu getPlatnePrikazy() {
         return platnePrikazy;
+    }
+
+    @Override
+    public void registruj(ZmenaHry zmenaHry, Pozorovatel pozorovatel) {
+        seznamPozorovatelu.get(zmenaHry).add(pozorovatel);
+    }
+
+    public void upozorniPozorovatele(ZmenaHry zmenaHry) {
+        for (Pozorovatel pozorovatel : seznamPozorovatelu.get(zmenaHry)) {
+            pozorovatel.aktualizuj();
+        }
     }
 }
 

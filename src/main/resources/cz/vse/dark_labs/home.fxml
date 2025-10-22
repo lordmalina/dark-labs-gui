@@ -2,23 +2,30 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<GridPane fx:controller="cz.vse.dark_labs.HomeController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cz.vse.dark_labs.HomeController">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" />
   </columnConstraints>
   <rowConstraints>
     <RowConstraints vgrow="NEVER" />
-    <RowConstraints vgrow="SOMETIMES" />
+      <RowConstraints vgrow="NEVER" />
+    <RowConstraints prefHeight="1.0" vgrow="SOMETIMES" />
     <RowConstraints vgrow="NEVER" />
   </rowConstraints>
    <children>
@@ -26,22 +33,48 @@
         <menus>
           <Menu mnemonicParsing="false" text="Hra">
             <items>
-                <MenuItem onAction="#ukoncitHru" mnemonicParsing="false" text="Ukončit" />
-                <MenuItem onAction="#restartovatHru" mnemonicParsing="false" text="Restartovat" />
-                <MenuItem mnemonicParsing="false" text="Nápověda" />
+                <MenuItem mnemonicParsing="false" onAction="#ukoncitHru" text="Ukončit" />
+                <MenuItem onAction="#napovedaKlik" text="Nápověda" />
             </items>
           </Menu>
         </menus>
       </MenuBar>
-      <TextArea fx:id="vystup" editable="false" GridPane.rowIndex="1" />
-      <HBox spacing="5.0" GridPane.rowIndex="2">
+      <HBox spacing="5.0" GridPane.rowIndex="3">
          <children>
             <TextField fx:id="vstup" onAction="#odesliVstup" HBox.hgrow="SOMETIMES" />
-            <Button fx:id="tlacitko" onAction="#odesliVstup" mnemonicParsing="false" text="Odeslat" />
+            <Button fx:id="tlacitko" mnemonicParsing="false" onAction="#odesliVstup" text="Odeslat" />
          </children>
          <padding>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
          </padding>
       </HBox>
+      <SplitPane dividerPositions="0.3" GridPane.rowIndex="2">
+         <items>
+            <ListView fx:id="panelVychodu" onMouseClicked="#klikPanelVychodu" />
+            <TextArea fx:id="vystup" editable="false" />
+         </items>
+      </SplitPane>
+      <TitledPane text="Mapa" GridPane.rowIndex="1">
+         <content>
+            <HBox alignment="TOP_CENTER">
+               <children>
+                  <Pane>
+                     <children>
+                        <ImageView fitHeight="337.0" fitWidth="523.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@plan_hry.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fx:id="hrac" fitHeight="54.0" fitWidth="51.0" layoutX="212.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@hrac_nobg.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </Pane>
+               </children>
+            </HBox>
+         </content>
+      </TitledPane>
    </children>
 </GridPane>
