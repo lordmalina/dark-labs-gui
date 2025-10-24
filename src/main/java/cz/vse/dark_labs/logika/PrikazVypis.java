@@ -5,7 +5,7 @@ package cz.vse.dark_labs.logika;
  *  ve kterém hráč je.
  *
  *@author Jakub Malický
- *@version pro školní rok 2024/2025
+ *@version pro školní rok 2025/2026
  */
 public class PrikazVypis implements IPrikaz {
     private static final String NAZEV = "vypiš_info";

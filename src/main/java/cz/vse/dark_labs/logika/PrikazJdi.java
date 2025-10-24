@@ -4,7 +4,7 @@ package cz.vse.dark_labs.logika;
  *  Třída PrikazJdi implementuje pro hru příkaz jdi.
  *  
  *@author     Jarmila Pavlickova, Luboš Pavlíček, Jakub Malický
- *@version    pro školní rok 2024/2025
+ *@version    pro školní rok 2025/2026
  */
 public class PrikazJdi implements IPrikaz {
     public static final String NAZEV = "jdi";

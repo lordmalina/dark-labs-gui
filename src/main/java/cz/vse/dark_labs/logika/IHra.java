@@ -3,57 +3,66 @@ package cz.vse.dark_labs.logika;
 import cz.vse.dark_labs.PredmetPozorovani;
 
 /**
- *  Rozhraní které musí implementovat hra, je na ně navázáno uživatelské rozhraní
+ * Rozhraní IHra definuje základní funkce, které musí implementovat každá hra.
+ * Představuje smlouvu mezi herní logikou a uživatelským rozhraním.
  *
- *@author     Michael Kolling, Lubos Pavlicek, Jarmila Pavlickova
- *@version    pro školní rok 2016/2017
+ * Implementace poskytuje metody pro práci s příkazy, herním plánem,
+ * inventářem (batohem) a pro kontrolu stavu hry.
+ *
+ * Toto rozhraní je rozšiřitelné a lze jej připojit k libovolnému grafickému
+ * nebo textovému uživatelskému rozhraní.
+ *
+ * @author Jakub Malický
+ * @version pro školní rok 2025/2026
  */
-public interface IHra extends PredmetPozorovani
-{
-    //== VEŘEJNÉ KONSTANTY =====================================================
-    //== DEKLAROVANÉ METODY ====================================================
+public interface IHra extends PredmetPozorovani {
+
     /**
-     *  Vrátí úvodní zprávu pro hráče.
-     *  
-     *  @return  vrací se řetězec, který se má vypsat na obrazovku
-     */
-    public String vratUvitani();
-    
-    /**
-     *  Vrátí závěrečnou zprávu pro hráče.
-     *  
-     *  @return  vrací se řetězec, který se má vypsat na obrazovku
-     */
-    public String vratEpilog();
-    
-    /** 
-     * Vrací informaci o tom, zda hra již skončila, je jedno zda výhrou, prohrou nebo příkazem konec.
-     * 
-     * @return   vrací true, pokud hra skončila
-     */
-     public boolean konecHry();
-     
-      /**
-     *  Metoda zpracuje řetězec uvedený jako parametr, rozdělí ho na slovo příkazu a další parametry.
-     *  Pak otestuje zda příkaz je klíčovým slovem  např. jdi.
-     *  Pokud ano spustí samotné provádění příkazu.
+     * Vrátí úvodní text hry, který se zobrazí hráči po spuštění hry.
      *
-     *@param  radek  text, který zadal uživatel jako příkaz do hry.
-     *@return          vrací se řetězec, který se má vypsat na obrazovku
+     * @return úvodní zpráva pro hráče
      */
-     public String zpracujPrikaz(String radek);
-   
-    
-     /**
-     *  Metoda vrátí odkaz na herní plán, je využita hlavně v testech,
-     *  kde se jejím prostřednictvím získává aktualní místnost hry.
-     *  
-     *  @return     odkaz na herní plán
-     */
-     public HerniPlan getHerniPlan();
+    String vratUvitani();
 
+    /**
+     * Vrátí závěrečný text hry, který se zobrazí po jejím ukončení.
+     *
+     * @return závěrečná zpráva hry
+     */
+    String vratEpilog();
+
+    /**
+     * Vrací informaci, zda hra již skončila (výhra, prohra, příkaz „konec“ apod.).
+     *
+     * @return true, pokud hra skončila, jinak false
+     */
+    boolean konecHry();
+
+    /**
+     * Zpracuje textový příkaz zadaný uživatelem, rozdělí jej na klíčové slovo
+     * a parametry a spustí odpovídající akci podle herní logiky.
+     *
+     * @param radek text obsahující celý příkaz zadaný uživatelem
+     * @return odpověď hry, která se má vypsat uživateli
+     */
+    String zpracujPrikaz(String radek);
+
+    /**
+     * Vrátí odkaz na herní plán, který reprezentuje aktuální stav hry
+     * (místnosti, propojení, předměty apod.).
+     *
+     * Tato metoda se často využívá v testech nebo pro přístup
+     * k aktuálnímu prostoru.
+     *
+     * @return instance třídy HerniPlan
+     */
+    HerniPlan getHerniPlan();
+
+    /**
+     * Vrátí odkaz na batoh hráče, který slouží jako inventář
+     * pro ukládání a správu věcí.
+     *
+     * @return instance třídy Batoh
+     */
     Batoh getBatoh();
-
-    //== ZDĚDĚNÉ METODY ========================================================
-    //== INTERNÍ DATOVÉ TYPY ===================================================
 }

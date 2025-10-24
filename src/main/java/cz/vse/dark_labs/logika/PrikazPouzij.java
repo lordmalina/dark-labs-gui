@@ -11,7 +11,7 @@ import java.util.Scanner;
  *  Třída PrikazPouzij implementuje pro hru příkaz "použij".
  *
  *@author Jakub Malický
- *@version pro školní rok 2024/2025
+ *@version pro školní rok 2025/2026
  */
 public class PrikazPouzij implements IPrikaz{
     private static final String NAZEV = "použij";

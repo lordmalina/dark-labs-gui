@@ -7,20 +7,22 @@ import cz.vse.dark_labs.ZmenaHry;
 import java.util.*;
 
 /**
- *  Class Batoh - třída představující batoh (inventář) ve hře.
- *  Tato třída inicializuje kapacitu batohu
- *  a seznam věcí, které obsahuje.
+ * Třída Batoh reprezentuje inventář hráče ve hře.
+ * Umožňuje přidávat, vyjímání a kontrolovat věci v batohu,
+ * přičemž omezuje počet věcí na kapacitu batohu.
+ * Třída také podporuje pozorovací vzor pro notifikace změn.
  *
- *@author     Jakub Malický
- *@version    pro akademický rok 2024/2025
+ * @author Jakub Malický
+ * @version pro akademický rok 2025/2026
  */
 public class Batoh implements PredmetPozorovani {
-    private int kapacita = 3;
+    private int kapacita = 2;
     private Map<String, Vec> obsahBatohu;
     private Map<ZmenaHry, Set<Pozorovatel>> seznamPozorovatelu = new HashMap<>();
 
     /**
-     * Konstruktor třídy, který vytvoří obsah batohu.
+     * Konstruktor vytvoří prázdný batoh a inicializuje seznam pozorovatelů
+     * pro všechny typy změn hry.
      */
     public Batoh() {
         obsahBatohu = new HashMap<>();
@@ -30,10 +32,11 @@ public class Batoh implements PredmetPozorovani {
     }
 
     /**
-     * Metoda, která kontroluje, zda li se věc do batohu vejde.
-     * a podle toho ji přidá nebo ne.
-     * @param vec
-     * @return true (pokud se věc vejde), false (pokud se nevejde)
+     * Pokusí se přidat zadanou věc do batohu pokud není plný.
+     * Pokud se věc přidá, pozorovatelé této změny jsou upozorněni.
+     *
+     * @param vec věc, kterou chceme přidat do batohu
+     * @return true pokud byla věc úspěšně přidána, false pokud je batoh plný
      */
     public boolean pridejVec(Vec vec) {
         if (obsahBatohu.size() < kapacita) {
@@ -45,20 +48,24 @@ public class Batoh implements PredmetPozorovani {
     }
 
     /**
-     * Metoda, která kontroluje, jestli je věc v batohu.
-     * @param jmenoVeci
-     * @return seznam věcí
+     * Kontroluje, zda je věc s daným názvem aktuálně v batohu.
+     *
+     * @param jmenoVeci název věci
+     * @return true pokud věc v batohu je, jinak false
      */
     public boolean jeVecVBatohu(String jmenoVeci) {
         return obsahBatohu.containsKey(jmenoVeci);
     }
 
     /**
-     * Metoda, která vyhledává konkrétní věc v batohu a odstraní ji.
-     * @param jmenoVeci
-     * @return pointer na danou věc (null, pokud věc v batohu není)
+     * Odebere věc s daným názvem z batohu a vrátí ji.
+     * Pokud věc v batohu není, vrátí null.
+     * Po úspěšném odebrání upozorní pozorovatele.
+     *
+     * @param jmenoVeci název věci, kterou chceme odebrat
+     * @return odebraná věc, nebo null pokud neexistuje
      */
-    public Vec vyberVecVBatohu (String jmenoVeci) {
+    public Vec vyberVecVBatohu(String jmenoVeci) {
         Vec nalezenaVec;
         if (obsahBatohu.containsKey(jmenoVeci)) {
             nalezenaVec = obsahBatohu.get(jmenoVeci);
@@ -70,26 +77,43 @@ public class Batoh implements PredmetPozorovani {
     }
 
     /**
-     * Metoda, která vypíše obsah batohu.
-     * @return obsah batohu jako string.
+     * Vrátí řetězec obsahující textový výpis názvů všech věcí v batohu.
+     *
+     * @return řetězec s výpisem věcí v batohu
      */
     public String vypisObsah() {
-        String text = "Inventář: ";
+        StringBuilder text = new StringBuilder("Inventář: ");
         for (String jmenoVeci : obsahBatohu.keySet()){
-            text += jmenoVeci + ", ";
+            text.append(jmenoVeci).append(", ");
         }
-        return text;
+        return text.toString();
     }
 
+    /**
+     * Vrátí mapu obsahující všechny věci v batohu.
+     *
+     * @return mapa věcí v batohu, kde klíčem je název věci
+     */
     public Map<String, Vec> getObsahBatohu() {
         return obsahBatohu;
     }
 
+    /**
+     * Registruje pozorovatele pro daný typ změny ve hře.
+     *
+     * @param zmenaHry typ změny, na kterou se pozorovatel registruje
+     * @param pozorovatel pozorovatel, který bude upozorněn na změnu
+     */
     @Override
     public void registruj(ZmenaHry zmenaHry, Pozorovatel pozorovatel) {
         seznamPozorovatelu.get(zmenaHry).add(pozorovatel);
     }
 
+    /**
+     * Interní metoda upozorní všechny pozorovatele dané změny ve hře.
+     *
+     * @param zmena typ změny hry, který se stal
+     */
     private void upozorniPozorovatele(ZmenaHry zmena) {
         for (Pozorovatel p : seznamPozorovatelu.get(zmena)) {
             p.aktualizuj();

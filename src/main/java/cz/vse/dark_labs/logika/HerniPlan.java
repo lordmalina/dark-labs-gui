@@ -1,36 +1,36 @@
 package cz.vse.dark_labs.logika;
 
-
 import cz.vse.dark_labs.Pozorovatel;
 import cz.vse.dark_labs.PredmetPozorovani;
 import cz.vse.dark_labs.ZmenaHry;
 
-import java.math.BigDecimal;
 import java.util.*;
 
 /**
- *  Class HerniPlan - třída představující mapu a stav adventury.
- *  Tato třída inicializuje prvky ze kterých se hra skládá:
- *  vytváří všechny prostory, propojuje je vzájemně pomocí východů
- *  a pamatuje si aktuální prostor, ve kterém se hráč právě nachází.
- *  Zároveň inicializuje veškeré věci nacházející se v prostorech.
- *  Vytváří i PIN a přechovává hodnoty pro zničení látky a spuštění odvětrávání v daném herním plánu
+ * Třída HerniPlan představuje kompletní model herní mapy a aktuální stav prostředí hry.
  *
- *@author     Michael Kolling, Lubos Pavlicek, Jarmila Pavlickova, Jakub Malický
- *@version    pro školní rok 2024/2025
+ * Vytváří všechny prostory, propojuje je pomocí východů, inicializuje věci
+ * a uchovává informaci o aktuálním místě hráče. Dále zodpovídá za uchovávání
+ * herního PINu a stavů logických událostí (zničení látky a spuštění odvětrávání).
+ *
+ * Třída implementuje rozhraní {@link PredmetPozorovani} a umožňuje registraci
+ * a upozorňování pozorovatelů o změnách (např. při pohybu hráče).
+ *
+ * @author Jakub Malický
+ * @version pro školní rok 2025/2026
  */
 public class HerniPlan implements PredmetPozorovani {
-    private Prostor aktualniProstor;
 
-    Random random = new Random();
-    private final int pin = 1000 + random.nextInt(9000);
+    private Prostor aktualniProstor;
+    private final Random random = new Random();
+    private final int pin = 1000 + random.nextInt(9000); // náhodně generovaný PIN
     private boolean bylaLatkaZnicena = false;
     private boolean byloSpustenoOdvetravani = false;
-    private Map<ZmenaHry, Set<Pozorovatel>> seznamPozorovatelu = new HashMap<>();
+    private final Map<ZmenaHry, Set<Pozorovatel>> seznamPozorovatelu = new HashMap<>();
 
     /**
-     *  Konstruktor který vytváří jednotlivé prostory a propojuje je pomocí východů.
-     *  Jako výchozí aktuální prostor nastaví halu.
+     * Konstruktor vytváří mapu herních prostorů, přiřazuje mezi nimi východy,
+     * inicializuje objekty ve hře a nastavuje výchozí prostor.
      */
     public HerniPlan() {
         zalozProstoryHry();
@@ -40,41 +40,39 @@ public class HerniPlan implements PredmetPozorovani {
     }
 
     /**
-     *  Vytváří jednotlivé prostory a propojuje je pomocí východů.
-     *  Jako výchozí aktuální prostor nastaví laboratoř.
-     *  Vytváří věci a umisťuje je do prostorů.
+     * Inicializuje herní prostředí – vytvoří všechny prostory, propojí je východy,
+     * vytvoří herní objekty a umístí je do jednotlivých míst.
+     *
+     * Pouze metoda třídy, volaná při inicializaci nového herního plánu.
      */
     private void zalozProstoryHry() {
-        // vytvářejí se jednotlivé prostory
-        Prostor chemickaLaborator = new Prostor("laboratoř","zničené přístroje, rozlité látky");
+        Prostor chemickaLaborator = new Prostor("laboratoř", "zničené přístroje, rozlité látky");
         Prostor serverovna = new Prostor("serverovna", "blikající servery, mrtvá obrazovka");
-        Prostor skladChemikalii = new Prostor("sklad_chemikálií","regály, označené lahvičky, ticho");
-        Prostor karantenniJednotka = new Prostor("karanténa","blikající světla, uzamčený vstup");
+        Prostor skladChemikalii = new Prostor("sklad_chemikálií", "regály, označené lahvičky, ticho");
+        Prostor karantenniJednotka = new Prostor("karanténa", "blikající světla, uzamčený vstup");
         Prostor ventilacniSachta = new Prostor("ventilace", "stísněné, fouká silný vzduch");
         Prostor skladOdpadu = new Prostor("sklad_odpadů", "toxické výpary, varovné cedule");
         Prostor sklenikSMutacemi = new Prostor("skleník", "podivné rostliny, prasklé sklo");
         Prostor kancelarVedouciho = new Prostor("kancelář", "stůl, zápisky, šuplík s pistolí");
+        Prostor vychod = new Prostor("východ", "východ z laboratoře");
 
-        Prostor vychod = new Prostor("východ", "východ");
-
-        // Vytvářejí se jednotlivé věci
+        // Přenosné předměty
         Vec latkaX87 = new Vec("látka", true);
         Vec pristupovaKarta = new Vec("přístupová_karta", true);
         Vec ochrannyOblek = new Vec("ochranný_oblek", true);
 
-        // Vytvářejí se nepřenosné věci
+        // Nepřenosné předměty
         Vec pin = new Vec("PIN", false);
         Vec infoOZniceni = new Vec("informace", false);
         Vec neutralizacniReaktor = new Vec("reaktor", false);
         Vec odvetravaciSystem = new Vec("odvětrávací_systém", false);
-        
-        // přiřazují se průchody mezi prostory (sousedící prostory)
+
+        // Vzájemné propojení místností (východy)
         chemickaLaborator.setVychod(skladChemikalii);
         chemickaLaborator.setVychod(sklenikSMutacemi);
         chemickaLaborator.setVychod(serverovna);
 
         skladChemikalii.setVychod(chemickaLaborator);
-
         sklenikSMutacemi.setVychod(chemickaLaborator);
 
         serverovna.setVychod(chemickaLaborator);
@@ -89,12 +87,12 @@ public class HerniPlan implements PredmetPozorovani {
 
         skladOdpadu.setVychod(karantenniJednotka);
         skladOdpadu.setVychod(ventilacniSachta);
-
         ventilacniSachta.setVychod(skladOdpadu);
-                
-        aktualniProstor = chemickaLaborator;  // hra začíná v chemické laboratoři
 
-        // Přiřazuje věci k prostorům
+        // Výchozí poloha hráče
+        aktualniProstor = chemickaLaborator;
+
+        // Rozmístění věcí do prostorů
         sklenikSMutacemi.pridejVec(latkaX87);
         skladChemikalii.pridejVec(ochrannyOblek);
         kancelarVedouciho.pridejVec(pin);
@@ -103,69 +101,88 @@ public class HerniPlan implements PredmetPozorovani {
         skladOdpadu.pridejVec(neutralizacniReaktor);
         ventilacniSachta.pridejVec(odvetravaciSystem);
     }
-    
+
     /**
-     * Metoda vrací odkaz na aktuální prostor, ve ktetém se hráč právě nachází.
-     *@return aktuální prostor
+     * Vrací aktuální prostor, ve kterém se hráč právě nachází.
+     *
+     * @return aktuální prostor
      */
     public Prostor getAktualniProstor() {
         return aktualniProstor;
     }
-    
+
     /**
-     * Metoda nastaví aktuální prostor, používá se nejčastěji při přechodu mezi prostory.
-     *@param prostor nový aktuální prostor
+     * Nastaví, do jakého prostoru se hráč přesunul.
+     * Tato změna vyvolá notifikaci pozorovatelů.
+     *
+     * @param prostor nový aktuální prostor
      */
     public void setAktualniProstor(Prostor prostor) {
-       aktualniProstor = prostor;
-       upozorniPozorovatele(ZmenaHry.ZMENA_MISTNOSTI);
+        aktualniProstor = prostor;
+        upozorniPozorovatele(ZmenaHry.ZMENA_MISTNOSTI);
     }
 
     /**
-     * Metoda, která navrací hodnotu kódu PIN.
-     * @return pin (integer)
+     * Vrací hodnotu čtyřmístného PIN kódu, který je náhodně generován při startu hry.
+     *
+     * @return PIN kód jako celé číslo
      */
     public int getPin() {
         return pin;
     }
 
     /**
-     * Metoda, která vrací true, pokud látka byla zničena a false, pokud ne.
-     * @return true/false
+     * Vrací informaci, zda byla látka zničena.
+     *
+     * @return true pokud byla látka zničena, jinak false
      */
     public boolean isBylaLatkaZnicena() {
         return bylaLatkaZnicena;
     }
 
     /**
-     * Metoda, která dokáže v herním plánu změnit, zda byla látka zničena
-     * @param bylaLatkaZnicena
+     * Upraví stav, zda byla látka zničena.
+     *
+     * @param bylaLatkaZnicena hodnota určující, zda byla látka zničena
      */
     public void setBylaLatkaZnicena(boolean bylaLatkaZnicena) {
         this.bylaLatkaZnicena = bylaLatkaZnicena;
     }
 
     /**
-     * Metoda, která vrací true, pokud bylo spuštěno odvětrávání a false, pokud ne.
-     * @return true/false
+     * Vrací informaci, zda bylo spuštěno odvětrávání.
+     *
+     * @return true pokud bylo odvětrávání spuštěno, jinak false
      */
     public boolean isByloSpustenoOdvetravani() {
         return byloSpustenoOdvetravani;
     }
 
     /**
-     * Metoda, která mění v herním plánu, zda je spuštěné odvětrávání nebo ne.
-     * @param byloSpustenoOdvetravani
+     * Nastaví, zda bylo spuštěno odvětrávání.
+     *
+     * @param byloSpustenoOdvetravani hodnota určující, zda je odvětrávání aktivní
      */
     public void setByloSpustenoOdvetravani(boolean byloSpustenoOdvetravani) {
         this.byloSpustenoOdvetravani = byloSpustenoOdvetravani;
     }
 
+    /**
+     * Registruje pozorovatele pro sledování specifické změny stavu hry.
+     *
+     * @param zmenaHry typ sledované změny (např. změna místnosti)
+     * @param pozorovatel objekt, který má reagovat na změnu
+     */
     @Override
     public void registruj(ZmenaHry zmenaHry, Pozorovatel pozorovatel) {
         seznamPozorovatelu.get(zmenaHry).add(pozorovatel);
     }
 
+    /**
+     * Upozorní všechny registrované pozorovatele o zvolené změně v herním plánu.
+     *
+     * @param zmenaHry typ změny, která nastala
+     */
     public void upozorniPozorovatele(ZmenaHry zmenaHry) {
         for (Pozorovatel pozorovatel : seznamPozorovatelu.get(zmenaHry)) {
             pozorovatel.aktualizuj();

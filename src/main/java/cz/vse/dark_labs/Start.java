@@ -10,24 +10,26 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
 import java.util.Objects;
 
 /*******************************************************************************
- * Třída  Start je hlavní třídou projektu,
- * který představuje jednoduchou textovou adventuru určenou k dalším úpravám a rozšiřování
+ * Třída Start je hlavní třídou projektu,
+ * který představuje jednoduchou textovou adventuru určenou k dalším úpravám a rozšiřování.
+ * Spouští textové nebo grafické uživatelské rozhraní podle parametrů.
  *
- * @author    Jarmila Pavlíčková
- * @version   ZS 2016/2017
+ * @author Jarmila Pavlíčková
+ * @version ZS 2016/2017
  */
 public class Start extends Application
 {
     private static String[] programArgs;
-    /***************************************************************************
-     * Metoda, prostřednictvím níž se spouští celá aplikace.
+
+    /**
+     * Hlavní metoda aplikace, která rozhoduje o způsobu spuštění.
+     * Pokud je první argument "text", spustí se textová verze hry v konzoli.
+     * Jinak se spustí grafické uživatelské rozhraní JavaFX.
      *
      * @param args Parametry příkazového řádku
      */
@@ -44,10 +46,21 @@ public class Start extends Application
         }
     }
 
+    /**
+     * Kontroluje, zda je hra spuštěna v textovém režimu.
+     *
+     * @return true pokud první parametr je "text", jinak false
+     */
     public static boolean jeHraTextova() {
         return programArgs.length > 0 && programArgs[0].equals("text");
     }
 
+    /**
+     * Metoda spuštěná JavaFX, která vytvoří a zobrazí hlavní okno aplikace.
+     *
+     * @param primaryStage primární okno aplikace poskytované JavaFX
+     * @throws Exception Pokud dojde k chybě při načítání rozhraní
+     */
     @Override
     public void start(Stage primaryStage) throws Exception {
         FXMLLoader loader = new FXMLLoader();

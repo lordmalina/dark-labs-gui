@@ -11,7 +11,7 @@ import java.util.Map;
  *  Třída PrikazSeber implementuje pro hru příkaz "seber".
  *
  *@author Jakub Malický
- *@version pro školní rok 2024/2025
+ *@version pro školní rok 2025/2026
  */
 public class PrikazSeber implements IPrikaz {
     private static final String NAZEV = "seber";

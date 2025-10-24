@@ -3,38 +3,36 @@ package cz.vse.dark_labs.logika;
 import cz.vse.dark_labs.Pozorovatel;
 import cz.vse.dark_labs.ZmenaHry;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
- *  Třída Hra - třída představující logiku adventury.
- *  Toto je hlavní třída  logiky aplikace.
- *  Tato třída vytváří instanci třídy HerniPlan, která inicializuje mistnosti hry
- *  a vytváří seznam platných příkazů a instance tříd provádějící jednotlivé příkazy.
- *  Vypisuje uvítací a ukončovací text hry.
- *  Také vyhodnocuje jednotlivé příkazy zadané uživatelem.
+ * Třída Hra reprezentuje hlavní logiku adventury.
+ * Vytváří a spravuje herní plán, seznam příkazů, inventář, a stav hry.
+ * Řízení toku hry zpracováním příkazů a notifikacemi pozorovatelů.
  *
- *@author     Michael Kolling, Lubos Pavlicek, Jarmila Pavlickova, Jakub Malický
- *@version    pro školní rok 2024/2025
+ * Obsahuje metody pro zpracování příkazů, ukončení hry,
+ * získání aktuálního stavu, a správu pozorovatelů.
+ *
+ * @author Jakub Malický
+ * @version pro školní rok 2025/2026
  */
-
 public class Hra implements IHra {
-    private SeznamPrikazu platnePrikazy;    // obsahuje seznam přípustných příkazů
-    private HerniPlan herniPlan;
-    private Batoh batoh;
-    private boolean konecHry = false;
+    private SeznamPrikazu platnePrikazy; // seznam platných příkazů
+    private HerniPlan herniPlan;         // herní plán a aktuální místnost
+    private Batoh batoh;                 // inventář hráče
+    private boolean konecHry = false;     // stav ukončení hry
     private Map<ZmenaHry, Set<Pozorovatel>> seznamPozorovatelu = new HashMap<>();
     private boolean batohUzZaregistrovan = false;
 
     /**
-     *  Vytváří hru a inicializuje místnosti, batoh a seznam platných příkazů.
+     * Konstruktor, který vytváří hru, inicializuje herní plán, seznam příkazů a inventář.
      */
     public Hra() {
         herniPlan = new HerniPlan();
         platnePrikazy = new SeznamPrikazu();
         batoh = new Batoh();
+
+        // Přidání jednotlivých příkazů
         platnePrikazy.vlozPrikaz(new PrikazNapoveda(platnePrikazy));
         platnePrikazy.vlozPrikaz(new PrikazJdi(herniPlan, batoh, this));
         platnePrikazy.vlozPrikaz(new PrikazKonec(this));
@@ -43,13 +41,17 @@ public class Hra implements IHra {
         platnePrikazy.vlozPrikaz(new PrikazPoloz(herniPlan, batoh));
         platnePrikazy.vlozPrikaz(new PrikazPouzij(herniPlan, batoh));
         platnePrikazy.vlozPrikaz(new PrikazVypis(herniPlan));
+
+        // Inicializace sledování změn
         for (ZmenaHry zmenaHry : ZmenaHry.values()) {
             seznamPozorovatelu.put(zmenaHry, new HashSet<>());
         }
     }
 
     /**
-     *  Vrátí úvodní zprávu pro hráče.
+     * Vrací úvodní text hry, který popisuje začátek dobrodružství.
+     *
+     * @return uvítací zpráva jako řetězec
      */
     public String vratUvitani() {
         return "Výchozí situace:\n" +
@@ -58,74 +60,74 @@ public class Hra implements IHra {
                 "Z rádia zachytíš zprávu: „Experiment byl neúspěšný. Musíš ho najít dřív, než bude pozdě.“\n\n" +
                 "Cíl:\n" +
                 "Najít tajný vzorek mutagenu X-17, který způsobuje podivné změny u lidí, a zničit ho dříve, než unikne na povrch.\n\n" +
-               herniPlan.getAktualniProstor().dlouhyPopis();
+                herniPlan.getAktualniProstor().dlouhyPopis();
     }
-    
+
     /**
-     *  Metoda, upravující závěrečnou zprávu.
-     *@return závěrčnou zprávu
+     * Vrací závěrečnou zprávu, která se zobrazí po skončení hry.
+     *
+     * @return epilog jako řetězec
      */
     public String vratEpilog() {
         return "Díky za hru!";
     }
 
     /**
-     * Metoda, která ukončuje hru.
-     * @return true, pokud hra skončila.
+     * Vrací informaci, zda je hra ukončena.
+     *
+     * @return true, pokud je hra ukončena, jinak false
      */
     public boolean konecHry() {
         return konecHry;
     }
 
     /**
-     *  Metoda zpracuje řetězec uvedený jako parametr, rozdělí ho na slovo příkazu a další parametry.
-     *  Pak otestuje zda příkaz je klíčovým slovem  např. jdi.
-     *  Pokud ano spustí samotné provádění příkazu.
-     *@param radek text, který zadal uživatel jako příkaz do hry.
-     *@return vrací se řetězec, který se má vypsat na obrazovku
+     * Zpracuje příkaz zadaný uživatelem, rozdělí ho na slovo příkazu a parametry,
+     * ověří platnost příkazu a vykoná jej.
+     *
+     * @param radek textový vstup z uživatele
+     * @return text, který má být vypísán na obrazovku jako odpověď
      */
-     public String zpracujPrikaz(String radek) {
-        String [] slova = radek.split("[ \t]+");
+    public String zpracujPrikaz(String radek) {
+        String[] slova = radek.split("[ \t]+");
         String slovoPrikazu = slova[0];
-        String []parametry = new String[slova.length-1];
-        for(int i=0 ;i<parametry.length;i++){
-           	parametry[i]= slova[i+1];  	
+        String[] parametry = new String[slova.length - 1];
+        for (int i = 0; i < parametry.length; i++) {
+            parametry[i] = slova[i + 1];
         }
-        String textKVypsani=" .... ";
+        String textKVypsani = " .... ";
         if (platnePrikazy.jePlatnyPrikaz(slovoPrikazu)) {
             IPrikaz prikaz = platnePrikazy.vratPrikaz(slovoPrikazu);
             textKVypsani = prikaz.provedPrikaz(parametry);
-        }
-        else {
+        } else {
             textKVypsani = "Tento příkaz neznám.";
         }
         return textKVypsani;
     }
-    
-    
-     /**
-     *  Nastaví, že je konec hry, metodu využívá třída PrikazKonec,
-     *  mohou ji použít i další implementace rozhraní Prikaz.
-     *  @param konecHry hodnota true = konec hry, false = hra pokračuje
+
+    /**
+     * Nastaví stav ukončení hry a upozorní pozorovatele o změně.
+     *
+     * @param konecHry boolean hodnota, zda je hra ukončena
      */
     void setKonecHry(boolean konecHry) {
         this.konecHry = konecHry;
         upozorniPozorovatele(ZmenaHry.KONEC_HRY);
     }
-    
-     /**
-     *  Metoda vrátí odkaz na herní plán, je využita hlavně v testech,
-     *  kde se jejím prostřednictvím získává aktualní místnost hry.
-     *  @return odkaz na herní plán
-     */
-     public HerniPlan getHerniPlan(){
-        return herniPlan;
-     }
 
     /**
-     * Vrací odkaz na instanci třídy Batoh, která reprezentuje inventář hráče.
+     * Vrací odkaz na herní plán, což je hlavní třída, která obsahuje informace o místnostech.
      *
-     * @return instance třídy Batoh
+     * @return odkaz na HerniPlan
+     */
+    public HerniPlan getHerniPlan() {
+        return herniPlan;
+    }
+
+    /**
+     * Vrací odkaz na inventář (batoh) hráče, zároveň zaručuje registraci posluchačů.
+     *
+     * @return instance Batohu
      */
     public Batoh getBatoh() {
         if (!batohUzZaregistrovan) {
@@ -138,21 +140,31 @@ public class Hra implements IHra {
     /**
      * Vrací seznam platných příkazů ve hře.
      *
-     * @return instance třídy SeznamPrikazu obsahující platné příkazy
+     * @return seznam příkazů
      */
     public SeznamPrikazu getPlatnePrikazy() {
         return platnePrikazy;
     }
 
+    /**
+     * Registruje pozorovatele pro změny v herním stavu.
+     *
+     * @param zmenaHry typ změny (např. místnost, konec hry, změna v batohu)
+     * @param pozorovatel instanci pozorovatele
+     */
     @Override
     public void registruj(ZmenaHry zmenaHry, Pozorovatel pozorovatel) {
         seznamPozorovatelu.get(zmenaHry).add(pozorovatel);
     }
 
-    public void upozorniPozorovatele(ZmenaHry zmenaHry) {
-        for (Pozorovatel pozorovatel : seznamPozorovatelu.get(zmenaHry)) {
+    /**
+     * Upozorní všechny registrované pozorovatele na změnu daného typu.
+     *
+     * @param zmena typ změny, která nastala
+     */
+    public void upozorniPozorovatele(ZmenaHry zmena) {
+        for (Pozorovatel pozorovatel : seznamPozorovatelu.get(zmena)) {
             pozorovatel.aktualizuj();
         }
     }
 }
-

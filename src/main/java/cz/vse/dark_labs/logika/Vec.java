@@ -1,10 +1,11 @@
 package cz.vse.dark_labs.logika;
 
 /**
- *  Class Vec - třída představující věc ve hře.
- *  Tato třída inicializuje název věci a to, zda li je přenositelná, a zda se dá použít.
- *@author     Jakub Malický
- *@version    pro akademický rok 2024/2025
+ * Třída Vec představuje věc ve hře.
+ * Uchovává název věci, zda je přenositelná a zda ji lze použít.
+ *
+ * @author Jakub Malický
+ * @version pro akademický rok 2025/2026
  */
 public class Vec {
     private String nazev;
@@ -12,9 +13,12 @@ public class Vec {
     private boolean pouzitelna;
 
     /**
-     * Konstruktor třídy Vec
-     * @param nazev název věci.
-     * @param prenositelna přenositelnost.
+     * Konstruktor třídy Vec.
+     * Inicializuje název věci a přenositelnost.
+     * Pokud věc není přenositelná, automaticky se nastaví jako použitelná.
+     *
+     * @param nazev název věci
+     * @param prenositelna true pokud je věc přenositelná, jinak false
      */
     public Vec(String nazev, boolean prenositelna) {
         this.nazev = nazev;
@@ -25,29 +29,37 @@ public class Vec {
     }
 
     /**
-     * Metoda, která vrací název věci.
-     * @return název
+     * Vrátí název věci.
+     *
+     * @return název věci jako řetězec
      */
     public String getNazev() {
         return nazev;
     }
 
     /**
-     * Metoda kontrolující přenositelnost věci.
-     * @return true/false
+     * Ověří, zda je věc přenositelná.
+     *
+     * @return true pokud je věc přenositelná, jinak false
      */
     public Boolean isPrenositelna() {
         return prenositelna;
     }
 
     /**
-     * Metoda, která kontroluje, jestli je věc přenosná.
-     * @return true/false
+     * Ověří, zda lze věc použít.
+     *
+     * @return true pokud je věc použitelná, jinak false
      */
     public boolean isPouzitelna() {
         return pouzitelna;
     }
 
+    /**
+     * Vrátí textovou reprezentaci věci, což je její název.
+     *
+     * @return název věci
+     */
     @Override
     public String toString() {
         return nazev;

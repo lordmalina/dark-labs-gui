@@ -4,7 +4,7 @@ package cz.vse.dark_labs.logika;
  *  Třída PrikazInventar implementuje pro hru příkaz "inventář", který vypíše předměty v inventáři.
  *
  *@author Jakub Malický
- *@version pro školní rok 2024/2025
+ *@version pro školní rok 2025/2026
  */
 public class PrikazInventar implements IPrikaz{
     private static final String NAZEV = "inventář";

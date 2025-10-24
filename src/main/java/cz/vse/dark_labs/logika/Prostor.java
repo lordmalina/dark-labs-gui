@@ -4,154 +4,142 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * Třída Prostor - popisuje jednotlivé prostory (místnosti) hry
- * "Prostor" reprezentuje jedno místo (místnost, prostor, ..) ve scénáři hry.
- * Prostor může mít sousední prostory připojené přes východy. Pro každý východ
- * si prostor ukládá odkaz na sousedící prostor.
+ * Třída Prostor reprezentuje jedno konkrétní místo (např. místnost) ve hře.
+ * Každý prostor má svůj název, textový popis, kolekci sousedních prostorů (východů)
+ * a kolekci věcí, které se v prostoru nacházejí.
  *
- * @author Michael Kolling, Lubos Pavlicek, Jarmila Pavlickova, Jakub Malický
- * @version pro školní rok 2024/2025
+ * Prostory jsou propojeny přes východy, což umožňuje pohyb hráče mezi nimi.
+ * Každý prostor může obsahovat libovolný počet věcí a má metody
+ * pro manipulaci s nimi (přidávání, odebírání, kontrola výskytu).
+ *
+ * @author Jakub Malický
+ * @version pro školní rok 2025/2026
  */
 public class Prostor {
 
     private String nazev;
     private String popis;
-    private Set<Prostor> vychody;   // obsahuje sousední místnosti
-    private Map<String, Vec> veci;
+    private Set<Prostor> vychody;   // sousední místnosti
+    private Map<String, Vec> veci;  // věci v prostoru
 
     /**
-     * Vytvoření prostoru se zadaným popisem.
-     * @param nazev nazev prostoru, jednoznačný identifikátor, jedno slovo nebo víceslovný název bez mezer.
-     * @param popis Popis prostoru.
+     * Konstruktor třídy Prostor.
+     * Inicializuje prostor s daným názvem a popisem, bez východů a věcí.
+     *
+     * @param nazev název prostoru – unikátní identifikátor místnosti
+     * @param popis popis prostoru – textový popis interiéru nebo okolí
      */
     public Prostor(String nazev, String popis) {
         this.nazev = nazev;
         this.popis = popis;
         vychody = new HashSet<>();
-        veci = new HashMap();
+        veci = new HashMap<>();
     }
 
     /**
-     * Metoda, která do prostoru přidává věc.
-     * @param vec Věc, která má být přidána.
+     * Přidá do prostoru novou věc.
+     *
+     * @param vec instance třídy Vec, která má být umístěna do prostoru
      */
     public void pridejVec(Vec vec) {
         veci.put(vec.getNazev(), vec);
     }
 
     /**
-     * Metoda, která říká, zda li se věc v prostoru nachází.
-     * @param jmenoVeci název věci
-     * @return true/false
+     * Ověří, zda se v prostoru nachází věc se zadaným názvem.
+     *
+     * @param jmenoVeci název hledané věci
+     * @return true pokud se věc v prostoru nachází, jinak false
      */
-    public boolean obsahujeVec (String jmenoVeci) {
+    public boolean obsahujeVec(String jmenoVeci) {
         return veci.containsKey(jmenoVeci);
     }
 
     /**
-     * Metoda, která odebere věc z prostoru
-     * @param jmenoVeci název věci
-     * @return odebraná věc (null)
+     * Odebere přenositelnou věc z prostoru a vrátí její referenci.
+     * Pokud věc není přenositelná nebo se v prostoru nenachází, vrací null.
+     *
+     * @param jmenoVeci název věci, kterou chceme odebrat
+     * @return odebraná věc nebo null, pokud nelze odebrat
      */
-    public Vec vyberVec (String jmenoVeci) {
+    public Vec vyberVec(String jmenoVeci) {
         Vec nalezenaVec;
         if (veci.containsKey(jmenoVeci)) {
             nalezenaVec = veci.get(jmenoVeci);
-            if (nalezenaVec.isPrenositelna() ) {
+            if (nalezenaVec.isPrenositelna()) {
                 veci.remove(jmenoVeci);
                 return nalezenaVec;
             }
-            return null;
         }
         return null;
     }
 
     /**
-     * Metoda, která nalézá věc v prostoru
-     * @param jmenoVeci název věci
-     * @return pointer na nalezenou věc.
+     * Vyhledá věc v prostoru podle jejího názvu, aniž by ji odstranila.
+     *
+     * @param jmenoVeci název hledané věci
+     * @return reference na věc nebo null, pokud věc v prostoru není
      */
-    public Vec oznacVec (String jmenoVeci) {
-        Vec nalezenaVec;
-        if (veci.containsKey(jmenoVeci)) {
-            nalezenaVec = veci.get(jmenoVeci);
-            return nalezenaVec;
-        }
-        return null;
+    public Vec oznacVec(String jmenoVeci) {
+        return veci.getOrDefault(jmenoVeci, null);
     }
 
     /**
-     * Definuje východ z prostoru (sousední/vedlejsi prostor).
-     * @param vedlejsi prostor, který sousedi s aktualnim prostorem.
+     * Definuje sousední (přístupný) prostor z aktuální místnosti.
+     *
+     * @param vedlejsi sousední prostor, na který vede východ z aktuálního prostoru
      */
     public void setVychod(Prostor vedlejsi) {
         vychody.add(vedlejsi);
     }
 
     /**
-     * Metoda equals pro porovnání dvou prostorů.
-     * @param o object, který se má porovnávat s aktuálním
-     * @return hodnotu true, pokud má zadaný prostor stejný název, jinak false
-     */  
+     * Porovná aktuální prostor s jiným podle názvu.
+     *
+     * @param o objekt, který má být porovnán
+     * @return true, pokud má porovnávaný prostor stejný název, jinak false
+     */
     @Override
     public boolean equals(Object o) {
-        // porovnáváme zda se nejedná o dva odkazy na stejnou instanci
-        if (this == o) {
-            return true;
-        }
-        // porovnáváme jakého typu je parametr 
-        if (!(o instanceof Prostor)) {
-            return false;    // pokud parametr není typu Prostor, vrátíme false
-        }
-        // přetypujeme parametr na typ Prostor 
+        if (this == o) return true;
+        if (!(o instanceof Prostor)) return false;
         Prostor druhy = (Prostor) o;
-
-        //metoda equals třídy java.util.Objects porovná hodnoty obou názvů. 
-        //Vrátí true pro stejné názvy a i v případě, že jsou oba názvy null,
-        //jinak vrátí false.
-
-       return (Objects.equals(this.nazev, druhy.nazev));
+        return Objects.equals(this.nazev, druhy.nazev);
     }
 
     /**
-     * metoda hashCode vraci ciselny identifikator instance, ktery se pouziva
-     * pro optimalizaci ukladani v dynamickych datovych strukturach. Pri
-     * prekryti metody equals je potreba prekryt i metodu hashCode. Podrobny
-     * popis pravidel pro vytvareni metody hashCode je u metody hashCode ve
-     * tride Object
+     * Vrací hash kód prostoru vypočítaný z názvu.
+     *
+     * @return hash kód instance
      */
     @Override
     public int hashCode() {
-        int vysledek = 3;
-        int hashNazvu = Objects.hashCode(this.nazev);
-        vysledek = 37 * vysledek + hashNazvu;
-        return vysledek;
+        return Objects.hashCode(this.nazev);
     }
-      
 
     /**
-     * Vrací název prostoru (byl zadán při vytváření prostoru jako parametr
-     * konstruktoru)
+     * Vrací název prostoru.
+     *
      * @return název prostoru
      */
     public String getNazev() {
-        return nazev;       
+        return nazev;
     }
 
     /**
-     * Vrací "dlouhý" popis prostoru, který může vypadat následovně: Jsi v
-     * mistnosti/prostoru vstupni hala budovy VSE na Jiznim meste. vychody:
-     * chodba bufet ucebna
-     * @return Dlouhý popis prostoru
+     * Vrací podrobný popis prostoru, včetně seznamu východů a dostupných věcí.
+     *
+     * @return textový popis prostoru
      */
     public String dlouhyPopis() {
-        return "Jsi v mistnosti/prostoru: " + nazev + " (" + popis + ")" +".\n"
+        return "Jsi v místnosti/prostoru: " + nazev + " (" + popis + ").\n"
                 + popisVychodu() + "\n" + popisVeci();
     }
 
     /**
-     * Vrací textový řetězec, který popisuje sousední východy.
-     * @return Popis východů - názvů sousedních prostorů
+     * Vrací textový popis všech východů z prostoru.
+     *
+     * @return text obsahující seznam sousedních místností
      */
     private String popisVychodu() {
         String vracenyText = "Východy:";
@@ -162,8 +150,9 @@ public class Prostor {
     }
 
     /**
-     * Vrací textový řetězec, který popisuje věci, které se v prostoru nachází
-     * @return popis věcí
+     * Vrací textový popis všech věcí v prostoru.
+     *
+     * @return text obsahující názvy věcí v prostoru
      */
     private String popisVeci() {
         String vracenyText = "Věci:";
@@ -174,25 +163,24 @@ public class Prostor {
     }
 
     /**
-     * Vrací prostor, který sousedí s aktuálním prostorem a jehož název je zadán
-     * jako parametr. Pokud prostor s udaným jménem nesousedí s aktuálním
-     * prostorem, vrací se hodnota null.
-     * @param nazevSouseda Jméno sousedního prostoru (východu)
-     * @return Prostor, který se nachází za příslušným východem, nebo hodnota null, pokud prostor zadaného jména není sousedem.
+     * Vyhledá sousední prostor podle zadaného názvu východu.
+     *
+     * @param nazevSouseda název sousedního prostoru
+     * @return prostor nacházející se za příslušným východem nebo null, pokud neexistuje
      */
     public Prostor vratSousedniProstor(String nazevSouseda) {
-        List<Prostor>hledaneProstory = 
-            vychody.stream()
-                   .filter(sousedni -> sousedni.getNazev().equals(nazevSouseda))
-                   .collect(Collectors.toList());
-        if(hledaneProstory.isEmpty()){
-            return null;
-        }
-        else {
-            return hledaneProstory.get(0);
-        }
+        List<Prostor> hledaneProstory =
+                vychody.stream()
+                        .filter(sousedni -> sousedni.getNazev().equals(nazevSouseda))
+                        .collect(Collectors.toList());
+        return hledaneProstory.isEmpty() ? null : hledaneProstory.get(0);
     }
 
+    /**
+     * Vrací kolekci všech východů z tohoto prostoru.
+     *
+     * @return kolekce sousedních prostorů
+     */
     public Collection<Prostor> getVychody() {
         return vychody;
     }

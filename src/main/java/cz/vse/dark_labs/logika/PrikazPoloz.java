@@ -4,7 +4,7 @@ package cz.vse.dark_labs.logika;
  *  Třída PrikazPoloz implementuje pro hru příkaz "polož".
  *
  *@author Jakub Malický
- *@version pro školní rok 2024/2025
+ *@version pro školní rok 2025/2026
  */
 public class PrikazPoloz implements IPrikaz{
     private static final String NAZEV = "polož";

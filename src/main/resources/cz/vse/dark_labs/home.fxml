@@ -37,6 +37,7 @@
             <items>
                 <MenuItem mnemonicParsing="false" onAction="#ukoncitHru" text="Ukončit" />
                 <MenuItem onAction="#napovedaKlik" text="Nápověda" />
+                <MenuItem onAction="#restartovatHru" text="Nová hra" />
             </items>
           </Menu>
         </menus>
@@ -93,6 +94,33 @@
                      </content>
                   </TitledPane>
                   <TextArea fx:id="vystup" editable="false" VBox.vgrow="ALWAYS" />
+                  <HBox alignment="CENTER" spacing="79.0">
+                     <children>
+                        <Button onAction="#tlacitkoKlik" mnemonicParsing="false" prefWidth="150.0" text="seber" />
+                        <Button onAction="#tlacitkoKlik" mnemonicParsing="false" prefWidth="150.0" text="polož" />
+                        <Button onAction="#tlacitkoKlik" mnemonicParsing="false" prefWidth="150.0" text="použij" />
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets bottom="3.0" top="3.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <Button onAction="#tlacitkoKlik" mnemonicParsing="false" text="přístupová_karta" />
+                        <Button onAction="#tlacitkoKlik" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="ochranný_oblek" />
+                        <Button onAction="#tlacitkoKlik" layoutX="64.0" layoutY="10.0" mnemonicParsing="false" text="PIN" />
+                        <Button onAction="#tlacitkoKlik" layoutX="117.0" layoutY="10.0" mnemonicParsing="false" text="informace" />
+                        <Button onAction="#tlacitkoKlik" layoutX="171.0" layoutY="10.0" mnemonicParsing="false" text="látka" />
+                        <Button onAction="#tlacitkoKlik" layoutX="224.0" layoutY="10.0" mnemonicParsing="false" text="reaktor" />
+                        <Button onAction="#tlacitkoKlik" layoutX="278.0" layoutY="10.0" mnemonicParsing="false" text="odvětrávací_systém" />
+                     </children>
+                     <padding>
+                        <Insets bottom="3.0" top="3.0" />
+                     </padding>
+                  </HBox>
                </children>
             </VBox>
          </items>
