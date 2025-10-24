@@ -94,7 +94,7 @@
                      </content>
                   </TitledPane>
                   <TextArea fx:id="vystup" editable="false" VBox.vgrow="ALWAYS" />
-                  <HBox alignment="CENTER" spacing="79.0">
+                  <HBox fx:id="hboxik2" alignment="CENTER" spacing="79.0">
                      <children>
                         <Button onAction="#tlacitkoKlik" mnemonicParsing="false" prefWidth="150.0" text="seber" />
                         <Button onAction="#tlacitkoKlik" mnemonicParsing="false" prefWidth="150.0" text="polož" />
@@ -107,7 +107,7 @@
                         <Insets bottom="3.0" top="3.0" />
                      </padding>
                   </HBox>
-                  <HBox alignment="CENTER" spacing="10.0">
+                  <HBox fx:id="hboxik" alignment="CENTER" spacing="10.0">
                      <children>
                         <Button onAction="#tlacitkoKlik" mnemonicParsing="false" text="přístupová_karta" />
                         <Button onAction="#tlacitkoKlik" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="ochranný_oblek" />

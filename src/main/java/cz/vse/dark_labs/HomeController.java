@@ -11,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
 
@@ -28,6 +29,10 @@ import java.util.Optional;
  */
 public class HomeController {
 
+    @FXML
+    private HBox hboxik;
+    @FXML
+    private HBox hboxik2;
     @FXML
     private ListView<Vec> panelInventare;
     @FXML
@@ -174,6 +179,7 @@ public class HomeController {
     /**
      * Provádí akce po skončení hry, např. zobrazení epilogu a deaktivaci ovládacích prvků.
      */
+    @FXML
     private void aktualizujKonecHry() {
         if (hra.konecHry()) {
             vystup.appendText(hra.vratEpilog());
@@ -181,6 +187,9 @@ public class HomeController {
         vstup.setDisable(hra.konecHry());
         tlacitko.setDisable(hra.konecHry());
         panelVychodu.setDisable(hra.konecHry());
+        panelInventare.setDisable(hra.konecHry());
+        hboxik.setDisable(hra.konecHry());
+        hboxik2.setDisable(hra.konecHry());
     }
 
     /**
@@ -240,6 +249,9 @@ public class HomeController {
         vstup.setDisable(false);
         tlacitko.setDisable(false);
         panelVychodu.setDisable(false);
+        panelInventare.setDisable(false);
+        hboxik.setDisable(false);
+        hboxik2.setDisable(false);
 
         Platform.runLater(() -> vstup.requestFocus());
     }
