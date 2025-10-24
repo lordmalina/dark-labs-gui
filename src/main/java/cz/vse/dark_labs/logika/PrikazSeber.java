@@ -1,12 +1,19 @@
 package cz.vse.dark_labs.logika;
 
+import cz.vse.dark_labs.Pozorovatel;
+import cz.vse.dark_labs.PredmetPozorovani;
+import cz.vse.dark_labs.ZmenaHry;
+
+import java.util.ArrayList;
+import java.util.Map;
+
 /**
  *  Třída PrikazSeber implementuje pro hru příkaz "seber".
  *
  *@author Jakub Malický
  *@version pro školní rok 2024/2025
  */
-public class PrikazSeber implements IPrikaz{
+public class PrikazSeber implements IPrikaz {
     private static final String NAZEV = "seber";
     private HerniPlan plan;
     private Batoh batoh;

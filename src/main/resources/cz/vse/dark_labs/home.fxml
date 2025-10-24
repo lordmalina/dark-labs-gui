@@ -17,6 +17,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
 
 <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cz.vse.dark_labs.HomeController">
   <columnConstraints>
@@ -50,31 +52,50 @@
       </HBox>
       <SplitPane dividerPositions="0.3" GridPane.rowIndex="2">
          <items>
-            <ListView fx:id="panelVychodu" onMouseClicked="#klikPanelVychodu" />
-            <TextArea fx:id="vystup" editable="false" />
+            <SplitPane dividerPositions="0.6" orientation="VERTICAL">
+              <items>
+                  <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0">
+                    <items>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Východy" />
+                        <ListView fx:id="panelVychodu" onMouseClicked="#klikPanelVychodu" />
+                    </items>
+                  </SplitPane>
+                  <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0">
+                    <items>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Batoh" />
+                        <ListView fx:id="panelInventare" />
+                    </items>
+                  </SplitPane>
+              </items>
+            </SplitPane>
+            <VBox>
+               <children>
+                  <TitledPane text="Mapa" VBox.vgrow="NEVER">
+                     <content>
+                        <HBox alignment="TOP_CENTER">
+                           <children>
+                              <Pane>
+                                 <children>
+                                    <ImageView fitHeight="337.0" fitWidth="523.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@plan_hry.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fx:id="hrac" fitHeight="54.0" fitWidth="51.0" layoutX="212.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@hrac_nobg.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </Pane>
+                           </children>
+                        </HBox>
+                     </content>
+                  </TitledPane>
+                  <TextArea fx:id="vystup" editable="false" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
          </items>
       </SplitPane>
-      <TitledPane text="Mapa" GridPane.rowIndex="1">
-         <content>
-            <HBox alignment="TOP_CENTER">
-               <children>
-                  <Pane>
-                     <children>
-                        <ImageView fitHeight="337.0" fitWidth="523.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@plan_hry.png" />
-                           </image>
-                        </ImageView>
-                        <ImageView fx:id="hrac" fitHeight="54.0" fitWidth="51.0" layoutX="212.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@hrac_nobg.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </Pane>
-               </children>
-            </HBox>
-         </content>
-      </TitledPane>
    </children>
 </GridPane>

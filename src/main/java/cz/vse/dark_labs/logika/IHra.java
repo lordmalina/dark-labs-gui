@@ -51,7 +51,9 @@ public interface IHra extends PredmetPozorovani
      *  @return     odkaz na herní plán
      */
      public HerniPlan getHerniPlan();
-    
+
+    Batoh getBatoh();
+
     //== ZDĚDĚNÉ METODY ========================================================
     //== INTERNÍ DATOVÉ TYPY ===================================================
 }

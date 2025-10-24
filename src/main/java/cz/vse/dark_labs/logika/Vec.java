@@ -47,4 +47,9 @@ public class Vec {
     public boolean isPouzitelna() {
         return pouzitelna;
     }
+
+    @Override
+    public String toString() {
+        return nazev;
+    }
 }

@@ -1,5 +1,9 @@
 package cz.vse.dark_labs.logika;
 
+import cz.vse.dark_labs.Pozorovatel;
+import cz.vse.dark_labs.PredmetPozorovani;
+import cz.vse.dark_labs.ZmenaHry;
+
 import java.util.*;
 
 /**
@@ -10,15 +14,19 @@ import java.util.*;
  *@author     Jakub Malický
  *@version    pro akademický rok 2024/2025
  */
-public class Batoh {
+public class Batoh implements PredmetPozorovani {
     private int kapacita = 3;
     private Map<String, Vec> obsahBatohu;
+    private Map<ZmenaHry, Set<Pozorovatel>> seznamPozorovatelu = new HashMap<>();
 
     /**
      * Konstruktor třídy, který vytvoří obsah batohu.
      */
     public Batoh() {
         obsahBatohu = new HashMap<>();
+        for (ZmenaHry zmena : ZmenaHry.values()) {
+            seznamPozorovatelu.put(zmena, new HashSet<>());
+        }
     }
 
     /**
@@ -30,6 +38,7 @@ public class Batoh {
     public boolean pridejVec(Vec vec) {
         if (obsahBatohu.size() < kapacita) {
             obsahBatohu.put(vec.getNazev(), vec);
+            upozorniPozorovatele(ZmenaHry.ZMENA_V_BATOHU);
             return true;
         }
         return false;
@@ -54,6 +63,7 @@ public class Batoh {
         if (obsahBatohu.containsKey(jmenoVeci)) {
             nalezenaVec = obsahBatohu.get(jmenoVeci);
             obsahBatohu.remove(jmenoVeci);
+            upozorniPozorovatele(ZmenaHry.ZMENA_V_BATOHU);
             return nalezenaVec;
         }
         return null;
@@ -69,5 +79,20 @@ public class Batoh {
             text += jmenoVeci + ", ";
         }
         return text;
+    }
+
+    public Map<String, Vec> getObsahBatohu() {
+        return obsahBatohu;
+    }
+
+    @Override
+    public void registruj(ZmenaHry zmenaHry, Pozorovatel pozorovatel) {
+        seznamPozorovatelu.get(zmenaHry).add(pozorovatel);
+    }
+
+    private void upozorniPozorovatele(ZmenaHry zmena) {
+        for (Pozorovatel p : seznamPozorovatelu.get(zmena)) {
+            p.aktualizuj();
+        }
     }
 }

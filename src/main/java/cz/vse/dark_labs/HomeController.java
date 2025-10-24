@@ -1,9 +1,6 @@
 package cz.vse.dark_labs;
 
-import cz.vse.dark_labs.logika.Hra;
-import cz.vse.dark_labs.logika.IHra;
-import cz.vse.dark_labs.logika.PrikazJdi;
-import cz.vse.dark_labs.logika.Prostor;
+import cz.vse.dark_labs.logika.*;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -25,6 +22,8 @@ import java.util.Optional;
 public class HomeController{
 
     @FXML
+    private ListView<Vec> panelInventare;
+    @FXML
     private ImageView hrac;
     @FXML
     private ListView<Prostor> panelVychodu;
@@ -38,6 +37,7 @@ public class HomeController{
     private IHra hra = new Hra();
 
     private ObservableList<Prostor> seznamVychodu = FXCollections.observableArrayList();
+    private ObservableList<Vec> seznamVeci = FXCollections.observableArrayList();
 
     private Map<String, Point2D> souradniceProstoru = new HashMap<>();
 
@@ -64,11 +64,13 @@ public class HomeController{
         });
 
         panelVychodu.setItems(seznamVychodu);
+        panelInventare.setItems(seznamVeci);
         hra.getHerniPlan().registruj(ZmenaHry.ZMENA_MISTNOSTI, () -> {
             aktualizujSeznamVychodu();
             aktualizujPolohuHrace();
         });
         hra.registruj(ZmenaHry.KONEC_HRY, this::aktualizujKonecHry);
+        hra.getBatoh().registruj(ZmenaHry.ZMENA_V_BATOHU, this::aktualizujSeznamVeci);
         aktualizujSeznamVychodu();
         vlozSouradnice();
         panelVychodu.setCellFactory(param -> new ListCellProstor());
@@ -84,6 +86,12 @@ public class HomeController{
         souradniceProstoru.put("skleník", new Point2D(212, 183));
         souradniceProstoru.put("kancelář", new Point2D(56, 16));
         souradniceProstoru.put("východ", new Point2D(212, 16));
+    }
+
+    @FXML
+    private void aktualizujSeznamVeci() {
+        seznamVeci.clear();
+        seznamVeci.addAll(hra.getBatoh().getObsahBatohu().values());
     }
 
     @FXML

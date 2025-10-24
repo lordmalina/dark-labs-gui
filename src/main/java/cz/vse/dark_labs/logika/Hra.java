@@ -26,6 +26,7 @@ public class Hra implements IHra {
     private Batoh batoh;
     private boolean konecHry = false;
     private Map<ZmenaHry, Set<Pozorovatel>> seznamPozorovatelu = new HashMap<>();
+    private boolean batohUzZaregistrovan = false;
 
     /**
      *  Vytváří hru a inicializuje místnosti, batoh a seznam platných příkazů.
@@ -126,7 +127,11 @@ public class Hra implements IHra {
      *
      * @return instance třídy Batoh
      */
-     public Batoh getBatoh() {
+    public Batoh getBatoh() {
+        if (!batohUzZaregistrovan) {
+            batoh.registruj(ZmenaHry.ZMENA_V_BATOHU, () -> upozorniPozorovatele(ZmenaHry.ZMENA_V_BATOHU));
+            batohUzZaregistrovan = true;
+        }
         return batoh;
     }
 
