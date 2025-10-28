@@ -23,6 +23,9 @@ Ve hře je k dispozici osm příkazů, které hráč může používat k interak
 | použij [věc]       | Použije nepřenosné předměty nebo aktivuje interakce                      |
 | vypiš_info  | Vypíše informace o aktuální místnosti, dostupných předmětech a cestách    |
 
+- V grafické verzi je možné příkazy skládat pomocí tlačítek s příkazy
+- Pohyb mezi prostory je možný po kliknutí na sousední prostor v seznamu sousedních prostorů
+
 ---
 
 ## Cíl hry
@@ -47,10 +50,10 @@ Hráč musí zničit látku X-87 pomocí neutralizačního reaktoru a poté spus
 ---
 
 ## Jak spustit hru
-*Manuál pro spuštění hry bude doplněn.*
+Stačí naklonovat repozitář na lokální stanici a program spustit ~/src/main/java/cz/vse/dark_labs/Start.java
 
 ---
 
 ## Ukončení hry
-Hru lze kdykoliv ukončit příkazem:
+Hru lze kdykoliv ukončit příkazem "konec" nebo tlačítkem "Ukončit" v horním menu
 
