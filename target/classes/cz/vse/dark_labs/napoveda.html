@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Textová adventura &ndash; Návod</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #fafafa; }
+        h1, h2, h3 { margin-top: 1.5em; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 2em; border-radius: 10px; box-shadow: 0 2px 8px #bbb; }
+        table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+        th, td { border: 1px solid #aaa; padding: 8px 10px; text-align: left; }
+        th { background: #eee; }
+        ul, li { margin: 0.3em 0; }
+        .tips { background: #f1f8e9; padding: 1em; border-radius: 6px; }
+        .important { font-weight: bold; }
+        .add-image { margin-top: 2em; padding: 1em; border: 1px dotted #ccc; background: #f9f9ff; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>O hře</h1>
+    <p>
+        Tato textová adventura je příběhová hra, ve které se hráč pohybuje mezi herními místnostmi, sbírá a používá předměty a plní úkoly. Všechno probíhá prostřednictvím zadávání textových příkazů.<br>
+        Cílem hry je splnit hlavní úkol, najít východ a utéct ven.
+    </p>
+
+    <h2>Jak hrát</h2>
+    <h3>Základní ovládání</h3>
+    <p>
+        Hru ovládáš zadáváním <span class="important">jednoduchých textových příkazů</span>. Každý příkaz je obvykle jedno nebo dvě slova.
+    </p>
+    <ul>
+        <li>jdi chodba &ndash; přesune tě do místnosti "chodba"</li>
+        <li>seber klíč &ndash; sebere předmět jménem "klíč", pokud je přenositelný</li>
+        <li>použij kladivo &ndash; použije předmět "kladivo", pokud je použitelný</li>
+        <li>inventář &ndash; vypíše seznam věcí, které máš u sebe</li>
+        <li>konec &ndash; ukončí hru</li>
+    </ul>
+
+    <h3>Platné příkazy</h3>
+    <table>
+        <tr><th>Příkaz</th><th>Význam</th></tr>
+        <tr><td>jdi [místnost]</td><td>Přesun do jiné místnosti</td></tr>
+        <tr><td>seber [věc]</td><td>Sebrání přenositelného předmětu</td></tr>
+        <tr><td>použij [věc]</td><td>Použití použitelného předmětu</td></tr>
+        <tr><td>polož [věc]</td><td>Položí přenositelný předmět</td></tr>
+        <tr><td>inventář</td><td>Výpis aktuálního obsahu inventáře</td></tr>
+        <tr><td>nápověda</td><td>Zobrazí nápovědu a dostupné příkazy</td></tr>
+        <tr><td>vypis_info</td><td>Výpis informací o aréně a daném prostoru</td></tr>
+        <tr><td>konec</td><td>Ukončí hru</td></tr>
+    </table>
+
+    <h2>Omezení a pravidla</h2>
+    <ul>
+        <li><b>Inventář</b> má omezenou kapacitu &ndash; nelze nést neomezený počet věcí.</li>
+        <li><b>Nepřenositelné věci nelze sebrat.</b> (vždy je lze použít)</li>
+        <li>Příkazy je nutné zadávat přesně, jinak nebudou rozpoznány.</li>
+    </ul>
+
+    <h2>Tipy pro začátečníky</h2>
+    <div class="tips">
+        <ul>
+            <li>Piš příkazy malými písmeny a s diakritikou.</li>
+            <li>Pokud nevíš co dál, zkus <b>nápověda</b> nebo si prohlédni okolí.</li>
+            <li>Sbírej jen to, co potřebuješ – inventář má omezenou kapacitu.</li>
+            <li>Pokud nevíš, kam jít, zkus různé směry nebo si představ mapu.</li>
+        </ul>
+    </div>
+
+    <h2>Ukončení hry</h2>
+    <p>Hru můžeš kdykoliv ukončit příkazem <b>konec</b>.</p>
+
+    <div class="image-section">
+        <h3>Mapa hry</h3>
+        <img src="herni_plan_vysvetleni.png" alt="Mapa hry" style="width:100%; display:block; margin:0 auto; border:1px solid #bbb; border-radius:6px;">
+    </div>
+</body>
+</html>

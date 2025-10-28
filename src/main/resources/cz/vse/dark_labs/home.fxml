@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cz.vse.dark_labs.HomeController">
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints vgrow="NEVER" />
+      <RowConstraints vgrow="NEVER" />
+    <RowConstraints prefHeight="1.0" vgrow="SOMETIMES" />
+    <RowConstraints vgrow="NEVER" />
+  </rowConstraints>
+   <children>
+      <MenuBar>
+        <menus>
+          <Menu mnemonicParsing="false" text="Hra">
+            <items>
+                <MenuItem mnemonicParsing="false" onAction="#ukoncitHru" text="Ukončit" />
+                <MenuItem onAction="#napovedaKlik" text="Nápověda" />
+                <MenuItem onAction="#restartovatHru" text="Nová hra" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+      <HBox spacing="5.0" GridPane.rowIndex="3">
+         <children>
+            <TextField fx:id="vstup" onAction="#odesliVstup" HBox.hgrow="SOMETIMES" />
+            <Button fx:id="tlacitko" mnemonicParsing="false" onAction="#odesliVstup" text="Odeslat" />
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </HBox>
+      <SplitPane dividerPositions="0.3" GridPane.rowIndex="2">
+         <items>
+            <SplitPane dividerPositions="0.6" orientation="VERTICAL">
+              <items>
+                  <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0">
+                    <items>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Východy" />
+                        <ListView fx:id="panelVychodu" onMouseClicked="#klikPanelVychodu" />
+                    </items>
+                  </SplitPane>
+                  <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0">
+                    <items>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Batoh" />
+                        <ListView fx:id="panelInventare" />
+                    </items>
+                  </SplitPane>
+              </items>
+            </SplitPane>
+            <VBox>
+               <children>
+                  <TitledPane text="Mapa" VBox.vgrow="NEVER">
+                     <content>
+                        <HBox alignment="TOP_CENTER">
+                           <children>
+                              <Pane>
+                                 <children>
+                                    <ImageView fitHeight="337.0" fitWidth="523.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@plan_hry.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fx:id="hrac" fitHeight="54.0" fitWidth="51.0" layoutX="212.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@hrac_nobg.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </Pane>
+                           </children>
+                        </HBox>
+                     </content>
+                  </TitledPane>
+                  <TextArea fx:id="vystup" editable="false" VBox.vgrow="ALWAYS" />
+                  <HBox fx:id="hboxik2" alignment="CENTER" spacing="79.0">
+                     <children>
+                        <Button onAction="#tlacitkoKlik" mnemonicParsing="false" prefWidth="150.0" text="seber" />
+                        <Button onAction="#tlacitkoKlik" mnemonicParsing="false" prefWidth="150.0" text="polož" />
+                        <Button onAction="#tlacitkoKlik" mnemonicParsing="false" prefWidth="150.0" text="použij" />
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets bottom="3.0" top="3.0" />
+                     </padding>
+                  </HBox>
+                  <HBox fx:id="hboxik" alignment="CENTER" spacing="10.0">
+                     <children>
+                        <Button onAction="#tlacitkoKlik" mnemonicParsing="false" text="přístupová_karta" />
+                        <Button onAction="#tlacitkoKlik" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" text="ochranný_oblek" />
+                        <Button onAction="#tlacitkoKlik" layoutX="64.0" layoutY="10.0" mnemonicParsing="false" text="PIN" />
+                        <Button onAction="#tlacitkoKlik" layoutX="117.0" layoutY="10.0" mnemonicParsing="false" text="informace" />
+                        <Button onAction="#tlacitkoKlik" layoutX="171.0" layoutY="10.0" mnemonicParsing="false" text="látka" />
+                        <Button onAction="#tlacitkoKlik" layoutX="224.0" layoutY="10.0" mnemonicParsing="false" text="reaktor" />
+                        <Button onAction="#tlacitkoKlik" layoutX="278.0" layoutY="10.0" mnemonicParsing="false" text="odvětrávací_systém" />
+                     </children>
+                     <padding>
+                        <Insets bottom="3.0" top="3.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+         </items>
+      </SplitPane>
+   </children>
+</GridPane>
